@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antoney Chuang — Data | AI | Engineering</title>
+<meta name="description" content="Portfolio of Chung Ling (Antoney) Chuang — Senior AI Engineer specializing in Data, AI/ML, and GenAI engineering.">
+<link rel="icon" type="image/png" href="assets/avatar.png">
+<meta property="og:title" content="Antoney Chuang — Data | AI | Engineering">
+<meta property="og:description" content="Senior AI Engineer building enterprise GenAI, ML, and data platforms.">
+<meta property="og:image" content="assets/logo.png">
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f5f8fa;
+  --panel:#ffffff;
+  --panel-2:#eef3f6;
+  --line:#e3e9ef;
+  --navy:#0d1524;
+  --teal:#1e9aa6;
+  --teal-soft:#2fb9c4;
+  --teal-dim:rgba(30,154,166,.10);
+  --text:#182234;
+  --muted:#51617a;
+  --muted-2:#8494ab;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{color:var(--teal-soft)}
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ===== Nav ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.nav-logo{
+  display:block;background:#03050c;border-radius:9px;padding:6px 14px;
+}
+.nav-logo img{height:36px;display:block}
+.nav-links{display:flex;gap:26px;font-size:.92rem}
+.nav-links a{color:var(--muted);font-weight:500;letter-spacing:.02em}
+.nav-links a:hover{color:var(--teal)}
+@media(max-width:720px){.nav-links{display:none}}
+
+/* ===== Hero ===== */
+header{
+  padding:150px 0 90px;
+  background:
+    radial-gradient(700px 400px at 85% 10%, rgba(47,185,196,.10), transparent 60%),
+    radial-gradient(500px 350px at 5% 95%, rgba(13,21,36,.05), transparent 60%),
+    var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.hero{display:flex;align-items:center;gap:56px;flex-wrap:wrap}
+.hero-text{flex:1 1 460px}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--teal);font-size:.85rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px;
+}
+.hero-kicker::before{content:"";width:34px;height:2px;background:var(--teal)}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.12;font-weight:700;letter-spacing:-.01em;color:var(--navy)}
+h1 .accent{color:var(--teal)}
+.hero-sub{margin-top:18px;color:var(--muted);font-size:1.08rem;max-width:560px}
+.hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:8px;
+  font-weight:600;font-size:.95rem;letter-spacing:.02em;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,154,166,.35)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--navy)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.hero-avatar{flex:0 0 auto}
+.hero-avatar img{
+  width:230px;height:230px;border-radius:50%;
+  border:3px solid #fff;
+  box-shadow:0 0 0 8px rgba(30,154,166,.10),0 20px 50px rgba(13,21,36,.18);
+}
+@media(max-width:720px){.hero{gap:36px}.hero-avatar img{width:170px;height:170px}}
+
+.hero-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;margin-top:56px;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;box-shadow:0 2px 10px rgba(13,21,36,.04);
+}
+.stat b{display:block;font-size:1.55rem;color:var(--teal);font-weight:700}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* ===== Sections ===== */
+section{padding:90px 0}
+section:nth-of-type(even){background:var(--bg-soft)}
+.section-head{margin-bottom:48px}
+.section-head .tag{
+  color:var(--teal);font-size:.8rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;
+}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:8px;font-weight:700;color:var(--navy)}
+
+/* ===== Experience timeline ===== */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{
+  content:"";position:absolute;left:7px;top:6px;bottom:6px;
+  width:2px;background:var(--line);
+}
+.job{position:relative;margin-bottom:46px}
+.job:last-child{margin-bottom:0}
+.job::before{
+  content:"";position:absolute;left:-32px;top:7px;
+  width:16px;height:16px;border-radius:50%;
+  background:#fff;border:3px solid var(--teal);
+}
+.job-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.job-head h3{font-size:1.18rem;font-weight:700;color:var(--navy)}
+.job-head h3 small{display:block;color:var(--teal);font-size:.95rem;font-weight:600;margin-top:2px}
+.job-date{color:var(--muted-2);font-size:.88rem;white-space:nowrap}
+.job ul{margin-top:14px;list-style:none}
+.job li{
+  position:relative;padding-left:22px;margin-bottom:9px;
+  color:var(--muted);font-size:.96rem;
+}
+.job li::before{content:"▸";position:absolute;left:0;color:var(--teal)}
+
+/* ===== Projects ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:28px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 2px 10px rgba(13,21,36,.04);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 14px 36px rgba(13,21,36,.12)}
+.card .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card h3{font-size:1.1rem;font-weight:700;line-height:1.35;color:var(--navy)}
+.card .year{color:var(--muted-2);font-size:.82rem;white-space:nowrap}
+.card p{color:var(--muted);font-size:.94rem;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  background:var(--teal-dim);color:var(--teal);
+  font-size:.75rem;font-weight:600;padding:4px 11px;border-radius:99px;
+}
+.live-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(34,180,110,.1);color:#17a366;
+  font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;
+  letter-spacing:.04em;white-space:nowrap;
+}
+.live-badge::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:#17a366;box-shadow:0 0 6px rgba(23,163,102,.6);
+}
+.card-demo{
+  display:inline-flex;align-items:center;gap:6px;
+  font-weight:600;font-size:.9rem;margin-top:2px;
+}
+.card-demo:hover{text-decoration:underline}
+
+/* ===== Certifications ===== */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.cert{
+  display:flex;align-items:center;gap:14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:15px 18px;font-size:.92rem;
+  box-shadow:0 2px 8px rgba(13,21,36,.04);
+}
+.cert .dot{
+  flex:0 0 auto;width:10px;height:10px;border-radius:50%;
+  background:var(--teal);box-shadow:0 0 8px rgba(30,154,166,.5);
+}
+.cert b{font-weight:600;color:var(--navy)}
+.cert span{color:var(--muted-2);font-size:.8rem;display:block}
+
+/* ===== Skills ===== */
+.skill-group{margin-bottom:26px}
+.skill-group h3{
+  font-size:.85rem;color:var(--teal);text-transform:uppercase;
+  letter-spacing:.18em;font-weight:700;margin-bottom:12px;
+}
+.skill-chips{display:flex;flex-wrap:wrap;gap:9px}
+.skill-chips span{
+  background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+  font-size:.87rem;padding:7px 15px;border-radius:8px;
+}
+
+/* ===== Education ===== */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.edu .card p{flex:none}
+
+/* ===== Footer / Contact ===== */
+footer{
+  background:#03050c;
+  padding:80px 0 40px;text-align:center;color:#e8edf5;
+}
+footer .logo-big img{height:96px;margin-bottom:26px}
+footer h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:12px;color:#fff}
+footer p{color:#9aa7bd;max-width:480px;margin:0 auto 30px}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:60px}
+footer .btn-primary{background:var(--teal-soft);color:#04222a}
+footer .btn-primary:hover{color:#04222a;box-shadow:0 8px 24px rgba(47,185,196,.35)}
+footer .btn-ghost{border-color:#2a3a55;color:#e8edf5}
+footer .btn-ghost:hover{border-color:var(--teal-soft);color:var(--teal-soft)}
+.copy{color:#5f6b82;font-size:.82rem}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top"><img src="assets/logo.png" alt="Antoney Chuang logo"></a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="hero-kicker">Data · AI · Engineering</div>
+        <h1>Hi, I'm <span class="accent">Antoney Chuang</span><br>Senior AI Engineer</h1>
+        <p class="hero-sub">
+          I design and ship end-to-end enterprise AI — GenAI &amp; RAG applications, ML pipelines,
+          document intelligence, and data platforms — from architecture to production,
+          across manufacturing, semiconductor, finance, retail, and petrochemical industries.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <img src="assets/avatar.png" alt="Antoney Chuang avatar">
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>7+</b><span>Years in Data &amp; AI</span></div>
+      <div class="stat"><b>12</b><span>Professional Certifications</span></div>
+      <div class="stat"><b>5</b><span>Industries Served</span></div>
+      <div class="stat"><b>3</b><span>Cloud Platforms (AWS / Azure / GCP)</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Career</div>
+      <h2>Experience</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="job reveal">
+        <div class="job-head">
+          <h3>Deloitte Taiwan <small>Senior AI Engineer · Kaohsiung, Taiwan</small></h3>
+          <div class="job-date">Nov 2024 – Present</div>
+        </div>
+        <ul>
+          <li>Design and deploy end-to-end enterprise AI/ML and Generative AI solutions across manufacturing, semiconductor, finance, retail, and petrochemical industries.</li>
+          <li>Build enterprise LLM/RAG applications — document parsing, embedding, vector search, knowledge bases, and prompt engineering — powering intelligent search, document QA, and workflow automation.</li>
+          <li>Develop AI/ML pipelines and backend services with Python and FastAPI, integrated with third-party APIs and enterprise systems including SAP/ERP plugins.</li>
+          <li>Build document intelligence solutions applying NLP, LLM, and Vision AI to turn unstructured enterprise documents into structured, workflow-ready data.</li>
+          <li>Develop React-based web applications turning model outputs into interactive user-facing features; deploy across AWS, Azure, and GCP.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-head">
+          <h3>Yieh Phui Enterprise <small>Data Scientist · Kaohsiung, Taiwan</small></h3>
+          <div class="job-date">Jul 2022 – Oct 2024</div>
+        </div>
+        <ul>
+          <li>Built ML models for steel demand forecasting, foreign exchange prediction, operational analytics, and anomaly detection — full pipeline from data ingestion to production inference.</li>
+          <li>Engineered multi-source manufacturing data (production, supply chain, equipment, market) into model-ready datasets with feature engineering grounded in process context.</li>
+          <li>Analyzed equipment operation and anomaly history to build predictive maintenance workflows, reducing unplanned production downtime.</li>
+          <li>Delivered dashboards and management reports surfacing model predictions, equipment status, market trends, and KPIs.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-head">
+          <h3>Yieh Phui Enterprise <small>Data Analyst · Kaohsiung, Taiwan</small></h3>
+          <div class="job-date">Jul 2019 – Jul 2022</div>
+        </div>
+        <ul>
+          <li>Extracted, cleaned, and integrated overseas sales, order, shipment, and payment data with SQL and Python across Southeast Asia and the Middle East.</li>
+          <li>Analyzed market demand, steel pricing, and customer purchasing behavior to surface opportunities for market development and sales strategy.</li>
+          <li>Built Power BI dashboards consolidating sales, market, customer, and operational KPIs for cross-functional decision support.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-head">
+          <h3>Trio Technology (Suzhou) <small>Business Analyst · Suzhou, China</small></h3>
+          <div class="job-date">Mar 2018 – Feb 2019</div>
+        </div>
+        <ul>
+          <li>Analyzed manufacturing operations data — production, equipment utilization, project cost, budget execution — with Python and SQL to track KPI variances and surface operational risks.</li>
+          <li>Participated in Oracle ERP implementation and cross-functional business process standardization.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Selected Work</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="grid">
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Agentic RAG System</h3><span class="live-badge">LIVE</span></div>
+        <p>Enterprise RAG chatbot platform with knowledge-base document QA, multi-tenant management, conversation history, report generation, and review analytics — turning enterprise documents and data into grounded, chart-ready answers.</p>
+        <div class="chips">
+          <span class="chip">RAG</span><span class="chip">LLM</span><span class="chip">Vector Search</span>
+          <span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Multi-tenant</span>
+        </div>
+        <a class="card-demo" href="https://grandhanlai-cloud.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>ML Channel Sales Forecasting</h3><span class="live-badge">LIVE</span></div>
+        <p>Machine learning platform forecasting 12-month sales across retail channels — per-channel champion model selection (ARIMA, Holt-Winters, Seasonal Naive), rolling forecasts, and interactive actual-vs-predicted visualizations.</p>
+        <div class="chips">
+          <span class="chip">Time Series</span><span class="chip">ARIMA</span><span class="chip">Holt-Winters</span>
+          <span class="chip">Python</span><span class="chip">Forecasting</span>
+        </div>
+        <a class="card-demo" href="https://may-wu-fa.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Deep Research Agent</h3><span class="live-badge">LIVE</span></div>
+        <p>Autonomous AI research agent that plans, clarifies, and executes multi-step research sessions — with transparent thinking steps, source tracking, model selection, and a connected FastAPI backend orchestrating LLM calls.</p>
+        <div class="chips">
+          <span class="chip">AI Agents</span><span class="chip">Claude API</span><span class="chip">LLM Orchestration</span>
+          <span class="chip">FastAPI</span><span class="chip">React</span>
+        </div>
+        <a class="card-demo" href="https://yt-deepresearch-frontend.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>VLM Project — Construction Defect Inspection</h3><span class="live-badge">LIVE</span></div>
+        <p>Vision-language-model system for construction site inspection — dual-VLM comparison with human-in-the-loop feedback, RAG over confirmed defect cases, bounding-box annotations, and per-image cost tracking for rebar, concrete, and structural defect detection.</p>
+        <div class="chips">
+          <span class="chip">Vision AI</span><span class="chip">VLM</span><span class="chip">RAG</span>
+          <span class="chip">Human-in-the-loop</span><span class="chip">Object Detection</span>
+        </div>
+        <a class="card-demo" href="https://construction-defect-ai.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Enterprise GenAI Platform</h3><span class="year">2024 – Present</span></div>
+        <p>Enterprise knowledge management system built on LLM, RAG, vector search, and AI agents — turning company SOPs, documents, and knowledge bases into conversational search and document QA. Deployed across multiple enterprise customers in manufacturing and finance.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span>
+          <span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">Vector Search</span><span class="chip">AI Agents</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>AI OCR &amp; Document Intelligence Platform</h3><span class="year">2024 – Present</span></div>
+        <p>NLP, LLM, and Vision AI applied to unstructured enterprise documents — extracting, classifying, and validating content, then feeding ERP systems to automate downstream data entry and cut manual processing time in financial operations.</p>
+        <div class="chips">
+          <span class="chip">Azure Document Intelligence</span><span class="chip">OCR</span><span class="chip">LLM</span>
+          <span class="chip">Vision AI</span><span class="chip">FastAPI</span><span class="chip">ERP Integration</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>Enterprise Data Platform</h3><span class="year">2022 – 2024</span></div>
+        <p>Unified data platform integrating ERP, SAP, POS, CRM, membership systems, and external APIs — reusable ETL pipelines feeding BI dashboards, ML training, backend services, and reporting for finance, sales, and executive teams.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">ETL</span>
+          <span class="chip">SAP</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-top"><h3>AI-Powered Financial Forecasting Platform</h3><span class="year">2022 – 2024</span></div>
+        <p>ML models blending financial data, external market APIs, and NLP-processed news signals for forex forecasting and steel demand prediction — supporting procurement and treasury decisions through interactive Power BI dashboards.</p>
+        <div class="chips">
+          <span class="chip">Machine Learning</span><span class="chip">Time Series</span><span class="chip">NLP</span>
+          <span class="chip">SQL</span><span class="chip">Power BI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Credentials</div>
+      <h2>Certifications</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert reveal"><div class="dot"></div><div><b>Professional Machine Learning Engineer</b><span>Google Cloud</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Professional Cloud Architect</b><span>Google Cloud</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Generative AI Leader</b><span>Google Cloud</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Certified AI Practitioner</b><span>Amazon Web Services</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Certified Cloud Practitioner</b><span>Amazon Web Services</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Azure AI Engineer (AI-900)</b><span>Microsoft</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Data Scientist Professional Certificate</b><span>IBM</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>AI Application Planner (Advanced)</b><span>iPAS</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Big Data Analyst</b><span>iPAS</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>Competition Bronze Medal (Top 6.8%)</b><span>Kaggle</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>TQC Python Certification</b><span>TQC</span></div></div>
+      <div class="cert reveal"><div class="dot"></div><div><b>ITS Python Certification</b><span>ITS</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Toolbox</div>
+      <h2>Technical Skills</h2>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Languages</h3>
+      <div class="skill-chips">
+        <span>Python</span><span>SQL</span><span>Java</span><span>C#</span><span>JavaScript</span><span>HTML</span><span>CSS</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>AI / ML</h3>
+      <div class="skill-chips">
+        <span>Machine Learning</span><span>Deep Learning</span><span>LLM</span><span>RAG</span><span>NLP</span>
+        <span>OCR</span><span>Document AI</span><span>Prompt Engineering</span><span>AI Agents</span>
+        <span>Embedding</span><span>Vector Search</span><span>Model Evaluation</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Data Engineering</h3>
+      <div class="skill-chips">
+        <span>ETL</span><span>Data Pipeline</span><span>Data Platform</span><span>Feature Engineering</span>
+        <span>Data Modeling</span><span>Data Visualization</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Backend &amp; Frontend</h3>
+      <div class="skill-chips">
+        <span>FastAPI</span><span>REST API</span><span>Microservices</span><span>System Integration</span>
+        <span>Git</span><span>Docker</span><span>React</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Cloud &amp; Enterprise Systems</h3>
+      <div class="skill-chips">
+        <span>AWS</span><span>Microsoft Azure</span><span>Google Cloud Platform</span>
+        <span>SAP S/4HANA</span><span>Oracle ERP</span>
+      </div>
+    </div>
+
+    <div class="skill-group reveal">
+      <h3>Analytics &amp; BI</h3>
+      <div class="skill-chips">
+        <span>Power BI</span><span>Tableau</span><span>Excel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Academics</div>
+      <h2>Education</h2>
+    </div>
+    <div class="edu">
+      <div class="card reveal">
+        <div class="card-top"><h3>National Sun Yat-sen University</h3><span class="year">2021 – 2023</span></div>
+        <p>Master of Financial Management<br>
+        Thesis: Carbon Emission Policy Impact on Taiwan Steel Industry<br>
+        🏆 1st Place — Business Analytics Competition</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-top"><h3>Feng Chia University</h3><span class="year">2013 – 2017</span></div>
+        <p>Bachelor of Science in Statistics</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="logo-big reveal"><img src="assets/logo.png" alt="Antoney Chuang — Data | AI | Engineering"></div>
+    <h2 class="reveal">Let's Build Something Intelligent</h2>
+    <p class="reveal">Open to AI/ML engineering, GenAI solutions, and data platform opportunities.<br>Based in Kaohsiung, Taiwan.</p>
+    <div class="contact-links reveal">
+      <a class="btn btn-primary" href="mailto:antoney0405@gmail.com">✉ antoney0405@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+886987602228">📞 +886-987-602-228</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/chung-ling-chuang-3566a1360" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/Annnnntoney" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="copy">© 2026 Chung Ling (Antoney) Chuang · Data | AI | Engineering</div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
